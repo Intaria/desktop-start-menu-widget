@@ -57,7 +57,7 @@ Item {
             maximumLineCount: 2
             elide: Text.ElideRight
             color: tile.textColor
-            font.pointSize: Kirigami.Theme.defaultFont.pointSize * tile.fontScale
+            font.pointSize: (Kirigami.Theme.defaultFont.pointSize - 1) * tile.fontScale
         }
     }
 
