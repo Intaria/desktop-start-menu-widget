@@ -8,7 +8,6 @@ import org.kde.plasma.private.kicker 0.1 as Kicker
 KCM.SimpleKCM {
     id: page
 
-    property alias cfg_userCommand: userCmd.value
     property alias cfg_filesCommand: filesCmd.value
     property alias cfg_settingsCommand: settingsCmd.value
     property alias cfg_lockCommand: lockCmd.value
@@ -72,17 +71,6 @@ KCM.SimpleKCM {
             text: i18n("Choose what each footer button does. Pick \"Custom command…\" at the bottom of a list to type your own.")
         }
 
-        CommandChooser {
-            id: userCmd
-            Kirigami.FormData.label: i18n("User picture:")
-            includeApps: true
-            apps: page.apps
-            presets: [
-                { label: i18n("Users settings (change picture, password)"), command: "systemsettings kcm_users", icon: "system-users" },
-                { label: i18n("System Settings"), command: "systemsettings", icon: "preferences-system" },
-                { label: i18n("Open home folder"), command: "xdg-open \"$HOME\"", icon: "user-home" }
-            ]
-        }
         CommandChooser {
             id: filesCmd
             Kirigami.FormData.label: i18n("File manager:")

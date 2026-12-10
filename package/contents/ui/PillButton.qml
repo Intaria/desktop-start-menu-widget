@@ -12,19 +12,23 @@ Rectangle {
     property string iconName: ""
     property bool iconFirst: false
     property color textColor: Kirigami.Theme.textColor
+    property color bgColor: "transparent"
+    property color accentColor: "transparent"
     property real fontScale: 1
-    property string tooltip: ""
 
     signal clicked()
+
+    Accessible.role: Accessible.Button
+    Accessible.name: btn.text
 
     implicitHeight: Math.round(Kirigami.Units.gridUnit * 1.6)
     implicitWidth: content.implicitWidth + Kirigami.Units.largeSpacing * 2
     radius: Plasmoid.configuration.tileRadius
-    color: mouse.pressed ? Qt.rgba(textColor.r, textColor.g, textColor.b, 0.04)
-         : mouse.containsMouse ? Qt.rgba(textColor.r, textColor.g, textColor.b, 0.14)
-         : Qt.rgba(textColor.r, textColor.g, textColor.b, 0.07)
-    border.width: 1
-    border.color: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.08)
+    readonly property color hoverColor: Qt.tint(btn.bgColor, Qt.rgba(btn.accentColor.r, btn.accentColor.g, btn.accentColor.b, 0.25))
+    readonly property color pressedColor: Qt.darker(btn.hoverColor, 1.15)
+    color: mouse.pressed ? btn.pressedColor
+         : mouse.containsMouse ? btn.hoverColor
+         : btn.bgColor
 
     RowLayout {
         id: content
@@ -44,7 +48,7 @@ Rectangle {
             visible: btn.text.length > 0
             text: btn.text
             color: btn.textColor
-            font.pointSize: Kirigami.Theme.smallFont.pointSize * btn.fontScale
+            font.pointSize: Kirigami.Theme.defaultFont.pointSize * btn.fontScale
         }
     }
 
@@ -55,8 +59,4 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         onClicked: btn.clicked()
     }
-
-    PlasmaComponents.ToolTip.text: btn.tooltip
-    PlasmaComponents.ToolTip.visible: btn.tooltip.length > 0 && mouse.containsMouse
-    PlasmaComponents.ToolTip.delay: 500
 }

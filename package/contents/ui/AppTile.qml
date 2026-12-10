@@ -12,52 +12,52 @@ Item {
     property bool showLabel: true
     property int iconSize: 40
     property color textColor: Kirigami.Theme.textColor
-    property color hoverColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hoverColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.08)
     property real radius: 4
     property real fontScale: 1
     property bool highlighted: false
     property bool draggable: false
     property bool dragging: false
-    property bool dragMovedOnce: false
 
     signal clicked()
     signal contextRequested(var item)
     signal dragMoved(real x, real y)
     signal dragEnded()
 
+    Accessible.role: Accessible.Button
+    Accessible.name: tile.text
+
     Rectangle {
         anchors.fill: parent
         anchors.margins: 2
         radius: tile.radius
         color: (mouse.containsMouse || tile.highlighted || tile.dragging) ? tile.hoverColor : "transparent"
-        border.width: tile.dragging ? 1 : 0
-        border.color: Qt.rgba(tile.textColor.r, tile.textColor.g, tile.textColor.b, 0.3)
-        Behavior on color { ColorAnimation { duration: 80 } }
     }
 
     ColumnLayout {
         anchors.centerIn: parent
+        opacity: tile.dragging ? 0.35 : 1
         width: parent.width - Kirigami.Units.smallSpacing * 2
         spacing: Kirigami.Units.smallSpacing
 
         Kirigami.Icon {
             id: icon
             Layout.alignment: Qt.AlignHCenter
+            Layout.topMargin: Kirigami.Units.gridUnit / 3
             implicitWidth: tile.iconSize
             implicitHeight: tile.iconSize
-            scale: mouse.pressed && !tile.dragging ? 0.9 : 1
-            Behavior on scale { NumberAnimation { duration: 80 } }
         }
         PlasmaComponents.Label {
             id: label
             visible: tile.showLabel
             Layout.fillWidth: true
+            Layout.preferredHeight: label.lineCount > 0 ? label.implicitHeight / label.lineCount * 2 : label.implicitHeight
             horizontalAlignment: Text.AlignHCenter
             wrapMode: Text.Wrap
             maximumLineCount: 2
             elide: Text.ElideRight
             color: tile.textColor
-            font.pointSize: Kirigami.Theme.smallFont.pointSize * tile.fontScale
+            font.pointSize: Kirigami.Theme.defaultFont.pointSize * tile.fontScale
         }
     }
 
@@ -72,35 +72,41 @@ Item {
         // While reordering, keep the list from scrolling instead
         preventStealing: tile.dragging
 
+        property real pressX: 0
+        property real pressY: 0
+        property bool suppressClick: false
+
         onClicked: (m) => {
             if (m.button === Qt.RightButton)
                 tile.contextRequested(tile)
-            else if (!tile.dragging)
+            else if (!tile.dragging && !mouse.suppressClick)
                 tile.clicked()
         }
+        onPressed: (m) => {
+            mouse.pressX = m.x
+            mouse.pressY = m.y
+            mouse.suppressClick = false
+        }
         onPressAndHold: (m) => {
-            if (m.button !== Qt.LeftButton)
-                return
-            if (tile.draggable) {
-                tile.dragMovedOnce = false
-                tile.dragging = true
-            } else {
-                tile.contextRequested(tile)      // touch: long-press = right-click
+            if (m.button === Qt.LeftButton && !tile.dragging) {
+                mouse.suppressClick = true
+                tile.contextRequested(tile)
             }
         }
         onPositionChanged: (m) => {
-            if (tile.dragging) {
-                tile.dragMovedOnce = true
-                tile.dragMoved(m.x, m.y)
+            if (!tile.dragging && tile.draggable && mouse.pressed
+                    && (Math.abs(m.x - mouse.pressX) > Qt.styleHints.startDragDistance
+                        || Math.abs(m.y - mouse.pressY) > Qt.styleHints.startDragDistance)) {
+                tile.dragging = true
+                mouse.suppressClick = true
             }
+            if (tile.dragging)
+                tile.dragMoved(m.x, m.y)
         }
         onReleased: {
             if (tile.dragging) {
                 tile.dragging = false
                 tile.dragEnded()
-                // Long-press then let go without moving = context menu (touch friendly)
-                if (!tile.dragMovedOnce)
-                    tile.contextRequested(tile)
             }
         }
     }

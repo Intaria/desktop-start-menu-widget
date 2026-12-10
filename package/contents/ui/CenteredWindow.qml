@@ -18,7 +18,7 @@ Window {
     // Transparent margin round the menu: room for its shadow, and the gap to the panel
     readonly property int pad: Kirigami.Units.gridUnit
 
-    title: i18n("Eleven Menu")
+    title: i18n("Start Menu")
     flags: Qt.FramelessWindowHint
     color: "transparent"
     visible: false
@@ -27,7 +27,7 @@ Window {
     width: screen ? screen.width : 1920
     height: screen ? screen.height : 1080
 
-    LayerShell.Window.scope: "elevenmenu"
+    LayerShell.Window.scope: "startmenu"
     LayerShell.Window.layer: LayerShell.Window.LayerTop
     LayerShell.Window.keyboardInteractivity: LayerShell.Window.KeyboardInteractivityOnDemand
     // 0 = keep clear of the panel's reserved space
@@ -73,10 +73,6 @@ Window {
             root.menuOpened()
         } else {
             lastHidden = Date.now()
-            if (root.pendingAutoInstall) {
-                root.pendingAutoInstall = false
-                updater.install()
-            }
         }
     }
     // Clicking anywhere else moves focus away, which closes the menu

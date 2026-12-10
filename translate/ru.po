@@ -1,0 +1,520 @@
+# Russian translation for Start Menu
+# Copyright (C) 2026
+# This file is distributed under the same license as the Start Menu package.
+# Maxim Kuznetsov, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Start Menu\n"
+"Report-Msgid-Bugs-To: https://github.com/Intaria/desktop-start-menu-widget/issues\n"
+"POT-Creation-Date: 2026-12-09 21:02+0500\n"
+"PO-Revision-Date: 2026-12-08 20:05+0500\n"
+"Last-Translator: Maxim Kuznetsov <me@kaminari.pro>\n"
+"Language-Team: Russian <kde-russian@lists.kde.ru>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: package/contents/ui/ConfigGeneral.qml:80
+#, javascript-format
+msgid "%1% of panel"
+msgstr "%1% от панели"
+
+#: package/contents/ui/ConfigGeneral.qml:86
+msgid "(none — icon only)"
+msgstr "(нет — только иконка)"
+
+#: package/contents/ui/ConfigAppearance.qml:39
+msgid "Accent:"
+msgstr "Акцент:"
+
+#: package/contents/ui/ConfigLayout.qml:74
+#: package/contents/ui/FullRepresentation.qml:398
+#: package/contents/ui/FullRepresentation.qml:466
+msgid "All apps"
+msgstr "Все приложения"
+
+#: package/contents/ui/ConfigLayout.qml:78
+msgid "Alphabetically (A–Z)"
+msgstr "По алфавиту (A–Z)"
+
+#: package/contents/config/config.qml:16
+msgid "Appearance"
+msgstr "Оформление"
+
+#: package/contents/ui/FullRepresentation.qml:474
+msgid "As a list"
+msgstr "Списком"
+
+#: package/contents/ui/ConfigCommands.qml:117
+#: package/contents/ui/ConfigCommands.qml:125
+#: package/contents/ui/ConfigCommands.qml:134
+msgid "Ask first (KDE confirmation)"
+msgstr "Сначала спросить (подтверждение KDE)"
+
+#: package/contents/ui/ConfigAppearance.qml:47
+msgid "Background"
+msgstr "Фон"
+
+#: package/contents/ui/ConfigAppearance.qml:29
+msgid "Background:"
+msgstr "Фон:"
+
+#: package/contents/ui/ConfigGeneral.qml:106
+msgid "Behaviour:"
+msgstr "Поведение:"
+
+#: package/contents/ui/ConfigLayout.qml:78
+msgid "By category"
+msgstr "По категориям"
+
+#: package/contents/ui/FullRepresentation.qml:474
+msgid "Categories"
+msgstr "Категории"
+
+#: package/contents/ui/ConfigGeneral.qml:92
+msgid "Centre the menu on screen"
+msgstr "Центрировать меню на экране"
+
+#: package/contents/ui/ConfigCommands.qml:71
+msgid "Choose what each footer button does. Pick \"Custom command…\" at the bottom of a list to type your own."
+msgstr "Настройте, что делает каждая кнопка в нижней панели. Выберите «Свою команду…» в конце списка, чтобы ввести свою."
+
+#: package/contents/ui/ConfigGeneral.qml:50
+msgid "Choose…"
+msgstr "Выбрать…"
+
+#: package/contents/ui/ConfigAppearance.qml:21
+msgid "Colours"
+msgstr "Цвета"
+
+#: package/contents/ui/ConfigLayout.qml:58
+msgid "Columns:"
+msgstr "Столбцов:"
+
+#: package/contents/config/config.qml:21
+msgid "Commands"
+msgstr "Команды"
+
+#: package/contents/ui/FullRepresentation.qml:207
+msgid "Configure Start Menu…"
+msgstr "Настроить Меню запуска…"
+
+#: package/contents/ui/CommandChooser.qml:18
+msgid "Custom command…"
+msgstr "Своя команда…"
+
+#: package/contents/ui/ConfigGeneral.qml:55
+msgid "Default"
+msgstr "По умолчанию"
+
+#: package/contents/ui/ConfigGeneral.qml:47
+msgid "Default (ring)"
+msgstr "По умолчанию (кольцо)"
+
+#: package/contents/ui/ConfigCommands.qml:80
+msgid "Default file manager"
+msgstr "Файловый менеджер по умолчанию"
+
+#: package/contents/ui/ConfigAppearance.qml:51
+msgid "Draw my own background layer"
+msgstr "Рисовать свой фон"
+
+#: package/contents/ui/ConfigAppearance.qml:50
+msgid "Draw my own background layer (always on with your own colours)"
+msgstr "Рисовать свой фон (всегда включено со своими цветами)"
+
+#: package/contents/ui/FullRepresentation.qml:183
+#: package/contents/ui/FullRepresentation.qml:217
+#: package/contents/ui/main.qml:309
+msgid "Edit Applications…"
+msgstr "Изменить приложения…"
+
+#: package/contents/ui/ConfigLayout.qml:82
+msgid "Expand all categories when opening"
+msgstr "Раскрывать все категории при открытии"
+
+#: package/contents/ui/FullRepresentation.qml:795
+msgid "File manager"
+msgstr "Файловый менеджер"
+
+#: package/contents/ui/ConfigLayout.qml:94
+msgid "File manager button"
+msgstr "Кнопка файлового менеджера"
+
+#: package/contents/ui/ConfigCommands.qml:76
+msgid "File manager:"
+msgstr "Файловый менеджер:"
+
+#: package/contents/ui/ConfigLayout.qml:92
+msgid "Footer"
+msgstr "Нижняя панель"
+
+#: package/contents/ui/ConfigAppearance.qml:55
+msgid "Footer shade:"
+msgstr "Затемнение нижней панели:"
+
+#: package/contents/config/config.qml:6
+msgid "General"
+msgstr "Основные"
+
+#: package/contents/ui/ConfigLayout.qml:39
+msgid "Height (px):"
+msgstr "Высота (пикс.):"
+
+#: package/contents/ui/ConfigCommands.qml:108
+msgid "Hibernate (suspend to disk)"
+msgstr "Гибернация (в файл подкачки)"
+
+#: package/contents/ui/ConfigGeneral.qml:111
+msgid "Hide widget:"
+msgstr "Скрыть виджет:"
+
+#: package/contents/ui/ConfigCommands.qml:109
+msgid "Hybrid sleep"
+msgstr "Гибридный спящий режим"
+
+#: package/contents/ui/ConfigLayout.qml:68
+msgid "Icon size:"
+msgstr "Размер иконок:"
+
+#: package/contents/config/config.qml:11
+msgid "Layout"
+msgstr "Раскладка"
+
+#: package/contents/ui/ConfigGeneral.qml:66
+msgid "Leave empty for the Start Menu ring, or try \"cachyos\", \"start-here-kde\" or an image path"
+msgstr "Оставьте пустым для кольца меню запуска или укажите «cachyos», «start-here-kde» либо путь к изображению"
+
+#: package/contents/ui/ConfigLayout.qml:87
+msgid "List icon size:"
+msgstr "Размер иконок в списке:"
+
+#: package/contents/ui/ConfigLayout.qml:97
+#: package/contents/ui/FullRepresentation.qml:228
+msgid "Lock"
+msgstr "Заблокировать"
+
+#: package/contents/ui/ConfigCommands.qml:99
+msgid "Lock screen"
+msgstr "Заблокировать экран"
+
+#: package/contents/ui/ConfigCommands.qml:100
+msgid "Lock screen (KDE screen saver)"
+msgstr "Заблокировать экран (заставка KDE)"
+
+#: package/contents/ui/ConfigCommands.qml:97
+msgid "Lock:"
+msgstr "Блокировка:"
+
+#: package/contents/ui/ConfigAppearance.qml:63
+msgid "Menu corner radius:"
+msgstr "Скругление углов меню:"
+
+#: package/contents/ui/FullRepresentation.qml:747
+msgid "No results"
+msgstr "Нет результатов"
+
+#: package/contents/ui/ConfigGeneral.qml:107
+msgid "Open straight to \"All apps\""
+msgstr "Сразу открывать «Все приложения»"
+
+#: package/contents/ui/ConfigGeneral.qml:100
+msgid "Opens in the middle of the panel's edge, like Windows 11, wherever the button sits on the panel."
+msgstr "Открывается посередине края панели, как в Windows 11, независимо от положения кнопки на панели."
+
+#: package/contents/ui/ConfigGeneral.qml:101
+msgid "Opens next to the panel button (Plasma's normal popup)."
+msgstr "Открывается рядом с кнопкой на панели (обычное всплывающее окно Plasma)."
+
+#: package/contents/ui/ConfigGeneral.qml:20
+msgid "Panel icon:"
+msgstr "Иконка на панели:"
+
+#: package/contents/ui/ConfigGeneral.qml:85
+msgid "Panel label:"
+msgstr "Подпись на панели:"
+
+#: package/contents/ui/ConfigAppearance.qml:88
+msgid "Pill (Windows 11)"
+msgstr "Капсула (Windows 11)"
+
+#: package/contents/ui/FullRepresentation.qml:168
+msgid "Pin to Start"
+msgstr "Закрепить в меню «Пуск»"
+
+#: package/contents/ui/FullRepresentation.qml:177
+msgid "Pin to Task Manager"
+msgstr "Закрепить на панели задач"
+
+#: package/contents/ui/ConfigLayout.qml:54
+#: package/contents/ui/FullRepresentation.qml:391
+#: package/contents/ui/FullRepresentation.qml:488
+msgid "Pinned"
+msgstr "Закреплённые"
+
+#: package/contents/ui/ConfigLayout.qml:49
+msgid "Placeholder:"
+msgstr "Подсказка:"
+
+#: package/contents/ui/ConfigGeneral.qml:91
+msgid "Position:"
+msgstr "Положение:"
+
+#: package/contents/ui/ConfigCommands.qml:93
+msgid "Power"
+msgstr "Питание"
+
+#: package/contents/ui/ConfigLayout.qml:96
+msgid "Power menu entries:"
+msgstr "Пункты меню питания:"
+
+#: package/contents/ui/ConfigLayout.qml:46
+msgid "Put search box at the bottom"
+msgstr "Расположить строку поиска внизу"
+
+#: package/contents/ui/ConfigLayout.qml:100
+#: package/contents/ui/FullRepresentation.qml:243
+msgid "Restart"
+msgstr "Перезагрузка"
+
+#: package/contents/ui/ConfigCommands.qml:127
+msgid "Restart into UEFI / BIOS setup"
+msgstr "Перезагрузить в настройки UEFI / BIOS"
+
+#: package/contents/ui/ConfigCommands.qml:126
+msgid "Restart straight away"
+msgstr "Перезагрузить сразу"
+
+#: package/contents/ui/ConfigCommands.qml:123
+msgid "Restart:"
+msgstr "Перезагрузка:"
+
+#: package/contents/ui/ConfigGeneral.qml:120
+msgid "Right-click any app to pin it to Start or the task manager. Press and hold a pinned app, then drag, to reorder."
+msgstr "Щёлкните правой кнопкой по приложению, чтобы закрепить его в меню «Пуск» или на панели задач. Нажмите и удерживайте закреплённое приложение, затем перетащите, чтобы изменить порядок."
+
+#: package/contents/ui/ConfigGeneral.qml:73
+msgid "Ring colour:"
+msgstr "Цвет кольца:"
+
+#: package/contents/ui/ConfigGeneral.qml:77
+msgid "Ring size:"
+msgstr "Размер кольца:"
+
+#: package/contents/ui/ConfigAppearance.qml:88
+msgid "Rounded box with border"
+msgstr "Скруглённый бокс с рамкой"
+
+#: package/contents/ui/ConfigAppearance.qml:83
+msgid "Rounds buttons, the search results and app highlights."
+msgstr "Скругляет кнопки, результаты поиска и выделение приложений."
+
+#: package/contents/ui/ConfigAppearance.qml:71
+msgid "Rounds the menu's own background. Plasma's popup frame and shadow keep your theme's corners, so very small or very large values may show a little of it at the corners."
+msgstr "Скругляет собственный фон меню. Рамка и тень всплывающего окна Plasma сохраняют углы темы, поэтому при очень маленьких или очень больших значениях в углах может немного просвечивать."
+
+#: package/contents/ui/ConfigLayout.qml:44
+msgid "Search"
+msgstr "Поиск"
+
+#: package/contents/ui/ConfigAppearance.qml:87
+msgid "Search box:"
+msgstr "Строка поиска:"
+
+#: package/contents/ui/ConfigLayout.qml:50
+#: package/contents/ui/FullRepresentation.qml:327
+msgid "Search for apps, settings and documents"
+msgstr "Поиск приложений, настроек и документов"
+
+#: package/contents/ui/FullRepresentation.qml:707
+msgid "Search results"
+msgstr "Результаты поиска"
+
+#: package/contents/ui/FullRepresentation.qml:807
+msgid "Settings"
+msgstr "Настройки"
+
+#: package/contents/ui/ConfigLayout.qml:95
+msgid "Settings button"
+msgstr "Кнопка настроек"
+
+#: package/contents/ui/ConfigCommands.qml:85
+msgid "Settings:"
+msgstr "Настройки:"
+
+#: package/contents/ui/ConfigAppearance.qml:60
+msgid "Shape and text"
+msgstr "Форма и текст"
+
+#: package/contents/ui/ConfigLayout.qml:71
+msgid "Show app names under icons"
+msgstr "Показывать названия приложений под иконками"
+
+#: package/contents/ui/ConfigLayout.qml:77
+msgid "Show apps:"
+msgstr "Показывать приложения:"
+
+#: package/contents/ui/ConfigLayout.qml:93
+msgid "Show footer bar"
+msgstr "Показывать нижнюю панель"
+
+#: package/contents/ui/ConfigLayout.qml:55
+msgid "Show pinned apps"
+msgstr "Показывать закреплённые приложения"
+
+#: package/contents/ui/ConfigLayout.qml:45
+msgid "Show search box"
+msgstr "Показывать строку поиска"
+
+#: package/contents/ui/ConfigLayout.qml:101
+#: package/contents/ui/FullRepresentation.qml:248
+msgid "Shut down"
+msgstr "Выключение"
+
+#: package/contents/ui/ConfigCommands.qml:135
+msgid "Shut down straight away"
+msgstr "Выключить сразу"
+
+#: package/contents/ui/ConfigCommands.qml:132
+msgid "Shut down:"
+msgstr "Выключение:"
+
+#: package/contents/ui/ConfigLayout.qml:99
+#: package/contents/ui/FullRepresentation.qml:238
+msgid "Sign out"
+msgstr "Завершение сеанса"
+
+#: package/contents/ui/ConfigCommands.qml:118
+msgid "Sign out straight away"
+msgstr "Завершить сеанс сразу"
+
+#: package/contents/ui/ConfigCommands.qml:115
+msgid "Sign out:"
+msgstr "Завершение сеанса:"
+
+#: package/contents/ui/ConfigLayout.qml:31
+msgid "Size"
+msgstr "Размер"
+
+#: package/contents/ui/ConfigLayout.qml:98
+#: package/contents/ui/FullRepresentation.qml:233
+msgid "Sleep"
+msgstr "Спящий режим"
+
+#: package/contents/ui/ConfigCommands.qml:107
+msgid "Sleep (suspend to RAM)"
+msgstr "Спящий режим (в оперативную память)"
+
+#: package/contents/ui/ConfigCommands.qml:110
+msgid "Sleep, then hibernate later"
+msgstr "Спящий режим с последующей гибернацией"
+
+#: package/contents/ui/ConfigCommands.qml:105
+msgid "Sleep:"
+msgstr "Спящий режим:"
+
+#: package/contents/ui/main.qml:91
+msgid "Start"
+msgstr "Пуск"
+
+#: package/contents/ui/CenteredWindow.qml:21
+msgid "Start Menu"
+msgstr "Меню запуска"
+
+#: package/contents/ui/ConfigCommands.qml:89
+msgid "System Settings"
+msgstr "Параметры системы"
+
+#: package/contents/ui/ConfigAppearance.qml:92
+msgid "Text size (%):"
+msgstr "Размер текста (%):"
+
+#: package/contents/ui/ConfigAppearance.qml:34
+msgid "Text:"
+msgstr "Текст:"
+
+#: package/contents/ui/ConfigAppearance.qml:75
+msgid "Tile corner radius:"
+msgstr "Скругление углов плиток:"
+
+#: package/contents/ui/CommandChooser.qml:85
+msgid "Type a command, e.g. kitty -e btop"
+msgstr "Введите команду, например kitty -e btop"
+
+#: package/contents/ui/FullRepresentation.qml:168
+msgid "Unpin from Start"
+msgstr "Открепить от меню «Пуск»"
+
+#: package/contents/ui/FullRepresentation.qml:177
+msgid "Unpin from Task Manager"
+msgstr "Открепить от панели задач"
+
+#: package/contents/ui/ConfigAppearance.qml:24
+msgid "Use my own colours (otherwise follow the Plasma theme)"
+msgstr "Использовать свои цвета (иначе — цвета темы Plasma)"
+
+#: package/contents/ui/ConfigGeneral.qml:112
+msgid "Visible in Panel Edit Mode"
+msgstr "Виден в режиме настройки панели"
+
+#: package/contents/ui/ConfigLayout.qml:63
+msgid "Visible rows:"
+msgstr "Видимых строк:"
+
+#: package/contents/ui/ConfigLayout.qml:34
+msgid "Width (px):"
+msgstr "Ширина (пикс.):"
+
+#~ msgid "%1 app"
+#~ msgid_plural "%1 apps"
+#~ msgstr[0] "%1 приложение"
+#~ msgstr[1] "%1 приложения"
+#~ msgstr[2] "%1 приложений"
+
+#~ msgid "Group apps by category"
+#~ msgstr "Группировать приложения по категориям"
+
+#~ msgid "Show apps alphabetically"
+#~ msgstr "Показывать приложения по алфавиту"
+
+#~ msgid "A–Z"
+#~ msgstr "A–Z"
+
+#~ msgid "Back"
+#~ msgstr "Назад"
+
+#~ msgid "Best matches"
+#~ msgstr "Лучшие совпадения"
+
+#~ msgid "Eleven Menu"
+#~ msgstr "Eleven Menu"
+
+#~ msgid "Move left"
+#~ msgstr "Переместить влево"
+
+#~ msgid "Move right"
+#~ msgstr "Переместить вправо"
+
+#~ msgid "Move to front"
+#~ msgstr "Переместить вперёд"
+
+#~ msgid "Opacity:"
+#~ msgstr "Непрозрачность:"
+
+#~ msgid "Open home folder"
+#~ msgstr "Открыть домашнюю папку"
+
+#~ msgid "Right-click any app in All apps to pin it here"
+#~ msgstr "Щёлкните правой кнопкой по приложению в разделе «Все приложения», чтобы закрепить его здесь"
+
+#~ msgid "User name and picture"
+#~ msgstr "Имя и изображение пользователя"
+
+#~ msgid "User picture:"
+#~ msgstr "Изображение пользователя:"
+
+#~ msgid "Users settings (change picture, password)"
+#~ msgstr "Настройки пользователей (смена изображения, пароля)"

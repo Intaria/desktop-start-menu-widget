@@ -3,7 +3,7 @@ import QtQuick.Layouts
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 
-// Row item: icon + title + optional subtitle (Recommended, All apps, search results)
+// Row item: icon + title + optional subtitle (All apps, categories, search results)
 Item {
     id: row
 
@@ -13,7 +13,7 @@ Item {
     property int iconSize: 28
     property color textColor: Kirigami.Theme.textColor
     property color subtleColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.65)
-    property color hoverColor: Qt.rgba(1, 1, 1, 0.08)
+    property color hoverColor: Qt.rgba(textColor.r, textColor.g, textColor.b, 0.08)
     property real radius: 4
     property real fontScale: 1
     property bool highlighted: false
@@ -21,12 +21,14 @@ Item {
     signal clicked()
     signal contextRequested(var item)
 
+    Accessible.role: Accessible.Button
+    Accessible.name: row.title
+
     Rectangle {
         anchors.fill: parent
         anchors.margins: 1
         radius: row.radius
-        color: (mouse.containsMouse || row.highlighted) ? row.hoverColor : "transparent"
-        Behavior on color { ColorAnimation { duration: 80 } }
+        color: mouse.containsMouse || row.highlighted ? row.hoverColor : "transparent"
     }
 
     RowLayout {
@@ -64,11 +66,17 @@ Item {
     MouseArea {
         id: mouse
         anchors.fill: parent
-        hoverEnabled: true
+        hoverEnabled: false
         acceptedButtons: Qt.LeftButton | Qt.RightButton
         cursorShape: Qt.PointingHandCursor
-        pressAndHoldInterval: 450
         onClicked: (m) => m.button === Qt.RightButton ? row.contextRequested(row) : row.clicked()
-        onPressAndHold: (m) => { if (m.button === Qt.LeftButton) row.contextRequested(row) }
     }
+
+    Timer {
+        id: hoverGuard
+        interval: 50
+        onTriggered: mouse.hoverEnabled = true
+    }
+
+    Component.onCompleted: hoverGuard.start()
 }

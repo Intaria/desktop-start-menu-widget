@@ -13,16 +13,22 @@ KCM.SimpleKCM {
     property alias cfg_buttonText: buttonText.text
     property alias cfg_startInAllApps: startAll.checked
     property alias cfg_centerMenu: centerMenu.checked
+    property alias cfg_hideWidget: hideWidget.checked
 
     Kirigami.FormLayout {
         RowLayout {
             Kirigami.FormData.label: i18n("Panel icon:")
             Rectangle {
-                // dark tile so the (white) ring is visible in the preview
                 implicitWidth: Kirigami.Units.iconSizes.large
                 implicitHeight: implicitWidth
                 radius: 4
-                color: iconField.text.length === 0 ? "#202028" : "transparent"
+                color: {
+                    if (iconField.text.length > 0)
+                        return "transparent"
+                    const c = ringColor.color
+                    const lum = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b
+                    return lum > 0.55 ? Qt.rgba(0, 0, 0, 0.5) : Qt.rgba(1, 1, 1, 0.5)
+                }
                 RingIcon {
                     anchors.fill: parent
                     visible: iconField.text.length === 0
@@ -57,7 +63,7 @@ KCM.SimpleKCM {
             }
         }
         QQC2.Label {
-            text: i18n("Leave empty for the Eleven Menu ring, or try \"cachyos\", \"start-here-kde\" or an image path")
+            text: i18n("Leave empty for the Start Menu ring, or try \"cachyos\", \"start-here-kde\" or an image path")
             opacity: 0.7
             font: Kirigami.Theme.smallFont
         }
@@ -100,13 +106,18 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Behaviour:")
             text: i18n("Open straight to \"All apps\"")
         }
+        QQC2.CheckBox {
+            id: hideWidget
+            Kirigami.FormData.label: i18n("Hide widget:")
+            text: i18n("Visible in Panel Edit Mode")
+        }
 
         Item { Kirigami.FormData.isSection: true }
         QQC2.Label {
             Layout.maximumWidth: Kirigami.Units.gridUnit * 24
             wrapMode: Text.Wrap
             opacity: 0.8
-            text: i18n("Right-click any app to pin it to Start or the task manager. Press and hold a pinned app, then drag, to reorder. Drag the corner grip to resize the menu.")
+            text: i18n("Right-click any app to pin it to Start or the task manager. Press and hold a pinned app, then drag, to reorder.")
         }
     }
 }

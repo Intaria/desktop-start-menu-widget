@@ -1,25 +1,32 @@
 {
-    "KPackageStructure": "Plasma/Applet",
-    "KPlugin": {
-        "Authors": [
-            {
-                "Name": "flesheatingbug",
-                "Website": "https://github.com/flesheatingbug"
-            }
-        ],
-        "Category": "Application Launchers",
-        "Description": "A Windows 11-style start menu you can customise and resize",
-        "Icon": "start-here-kde",
-        "Id": "io.github.flesheatingbug.elevenmenu",
-        "License": "GPL-2.0-or-later",
-        "Name": "Eleven Menu",
-        "Version": "1.9.0",
-        "Website": "https://github.com/flesheatingbug/elevenmenu",
-        "BugReportUrl": "https://github.com/flesheatingbug/elevenmenu/issues",
-        "Copyright": "© 2026 flesheatingbug"
-    },
-    "X-Plasma-API-Minimum-Version": "6.0",
-    "X-Plasma-Provides": [
-        "org.kde.plasma.launchermenu"
-    ]
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Id": "intaria.desktop-start-menu-widget",
+    "Name": "Start Menu",
+    "Name[ru]": "Меню «Пуск»",
+
+    "Description": "A Windows 11-style start menu for KDE Plasma 6",
+    "Description[ru]": "Меню «Пуск» в стиле Windows 11 для KDE Plasma 6",
+
+    "Icon": "start-here-kde",
+    "Category": "Application Launchers",
+    "License": "GPL-2.0-or-later",
+
+    "Authors": [
+      {
+        "Name": "Maxim Kuznetsov",
+        "Email": "me@kaminari.pro",
+        "Role": "Author"
+      }
+    ],
+
+    "Version": "1.0.0",
+    "Website": "https://github.com/Intaria/desktop-start-menu-widget",
+    "BugReportUrl": "https://github.com/Intaria/desktop-start-menu-widget/issues"
+  },
+
+  "X-Plasma-API-Minimum-Version": "6.0",
+  "X-Plasma-Provides": [
+    "org.kde.plasma.launchermenu"
+  ]
 }

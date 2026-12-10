@@ -1,9 +1,10 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
 
-// The Eleven Menu ring, drawn natively so it always renders and stays sharp.
+// The Start Menu ring, drawn natively so it always renders and stays sharp.
 Item {
     id: ring
-    property color color: "#ffffff"
+    property color color: Kirigami.Theme.textColor
     property real diameter: Math.min(width, height)
 
     Rectangle {

@@ -5,7 +5,7 @@ import QtQuick.Controls as QQC2
 import org.kde.plasma.plasmoid
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
-import org.kde.coreaddons as KCoreAddons
+import QtQuick.Effects
 
 Item {
     id: full
@@ -20,17 +20,15 @@ Item {
 
     Layout.preferredWidth: liveWidth
     Layout.preferredHeight: liveHeight
-    Layout.minimumWidth: harbourLayout ? Kirigami.Units.gridUnit * 26 : minW
+    Layout.minimumWidth: minW
     Layout.minimumHeight: minH
 
     // ---------- Look ----------
     readonly property color bgColor: cfg.useCustomColors ? cfg.backgroundColor : Kirigami.Theme.backgroundColor
     readonly property color fgColor: cfg.useCustomColors ? cfg.textColor : Kirigami.Theme.textColor
     readonly property color accent: cfg.useCustomColors ? cfg.accentColor : Kirigami.Theme.highlightColor
-    readonly property color selColor: cfg.useCustomColors ? cfg.selectionColor : Kirigami.Theme.highlightColor
-    // 0 = Windows 11 layout, 1 = Harbour layout
-    readonly property bool harbourLayout: cfg.layoutStyle === 1
-    readonly property color hoverColor: Qt.rgba(fgColor.r, fgColor.g, fgColor.b, 0.08)
+    readonly property color contentHover: Qt.tint(bgColor, Qt.rgba(accent.r, accent.g, accent.b, 0.3))
+    readonly property color controlBg: Qt.tint(bgColor, Qt.rgba(fgColor.r, fgColor.g, fgColor.b, 0.08))
     readonly property color subtleColor: Qt.rgba(fgColor.r, fgColor.g, fgColor.b, 0.65)
     readonly property color footerColor: Qt.rgba(0, 0, 0, cfg.footerShade / 100)
     readonly property real fontScale: cfg.fontScale / 100
@@ -38,7 +36,8 @@ Item {
 
     // ---------- State ----------
     property string view: cfg.startInAllApps ? "all" : "home"   // "home" | "all"
-    readonly property bool searching: (harbourLayout ? harbourView.searchText : searchField.text).length > 0
+    readonly property bool homeEmpty: !cfg.showPinned || root.rootModel.favoritesModel.count === 0
+    readonly property bool searching: searchField.text.length > 0
     readonly property bool categoriesView: cfg.allAppsView === 1 && root.hasCategories
     property var openCats: ({})
     function isCatOpen(name) {
@@ -53,18 +52,20 @@ Item {
 
     focus: true
 
+    onHomeEmptyChanged: {
+        if (homeEmpty)
+            view = "all"
+    }
+
     function resetState() {
-        view = cfg.startInAllApps ? "all" : "home"
+        view = cfg.startInAllApps || homeEmpty ? "all" : "home"
         searchField.text = ""
         letterPicker.visible = false
         openCats = ({})
         catList.positionViewAtBeginning()
         pinnedGrid.positionViewAtBeginning()
         allList.positionViewAtBeginning()
-        harbourView.reset()
-        if (harbourLayout)
-            harbourView.searchInput.forceActiveFocus()
-        else if (cfg.showSearch)
+        if (cfg.showSearch)
             searchField.forceActiveFocus()
         else
             full.forceActiveFocus()
@@ -84,18 +85,15 @@ Item {
 
     // Start typing anywhere -> goes to search
     Keys.onPressed: (event) => {
-        if (!cfg.showSearch && !harbourLayout)
+        if (!cfg.showSearch)
             return
         if (event.text.length > 0 && event.text.trim().length > 0 && !(event.modifiers & Qt.ControlModifier)) {
-            const input = harbourLayout ? harbourView.searchInput : searchField
-            input.forceActiveFocus()
-            input.text += event.text
+            searchField.forceActiveFocus()
+            searchField.text += event.text
             event.accepted = true
         }
     }
     Keys.onEscapePressed: root.closeMenu()
-
-    KCoreAddons.KUser { id: kuser }
 
     // ---------- Background ----------
     // Own colours always paint the background; the checkbox also allows it with theme colours.
@@ -151,14 +149,12 @@ Item {
 
     Rectangle {
         id: bgLayer
-        border.width: full.framed ? 0 : 1
-        border.color: Qt.rgba(full.fgColor.r, full.fgColor.g, full.fgColor.b, 0.10)
         visible: full.drawLayer
         x: -full.edgeL
         y: -full.edgeT
         width: full.width + full.edgeL + full.edgeR
         height: full.height + full.edgeT + full.edgeB
-        color: Qt.rgba(full.bgColor.r, full.bgColor.g, full.bgColor.b, cfg.backgroundOpacity / 100)
+        color: full.bgColor
         radius: cfg.cornerRadius
         antialiasing: true
     }
@@ -167,7 +163,6 @@ Item {
     PlasmaComponents.Menu {
         id: ctxMenu
         property string favId: ""
-        property int pinnedIndex: -1
 
         PlasmaComponents.MenuItem {
             text: root.isPinned(ctxMenu.favId) ? i18n("Unpin from Start") : i18n("Pin to Start")
@@ -183,27 +178,6 @@ Item {
             icon.name: onTaskbar ? "window-unpin" : "pin"
             onTriggered: onTaskbar ? root.unpinFromTaskManager(ctxMenu.favId) : root.pinToTaskManager(ctxMenu.favId)
         }
-        PlasmaComponents.MenuItem {
-            visible: ctxMenu.pinnedIndex > 0
-            height: visible ? implicitHeight : 0
-            text: i18n("Move to front")
-            icon.name: "go-first"
-            onTriggered: root.rootModel.favoritesModel.moveRow(ctxMenu.pinnedIndex, 0)
-        }
-        PlasmaComponents.MenuItem {
-            visible: ctxMenu.pinnedIndex > 0
-            height: visible ? implicitHeight : 0
-            text: i18n("Move left")
-            icon.name: "go-previous"
-            onTriggered: root.rootModel.favoritesModel.moveRow(ctxMenu.pinnedIndex, ctxMenu.pinnedIndex - 1)
-        }
-        PlasmaComponents.MenuItem {
-            visible: ctxMenu.pinnedIndex >= 0 && ctxMenu.pinnedIndex < root.rootModel.favoritesModel.count - 1
-            height: visible ? implicitHeight : 0
-            text: i18n("Move right")
-            icon.name: "go-next"
-            onTriggered: root.rootModel.favoritesModel.moveRow(ctxMenu.pinnedIndex, ctxMenu.pinnedIndex + 1)
-        }
         PlasmaComponents.MenuSeparator {}
         PlasmaComponents.MenuItem {
             text: i18n("Edit Applications…")
@@ -213,9 +187,8 @@ Item {
     }
 
     // Open next to the item, so it lands in the right place on touch too
-    function openContext(favId, pinnedIndex, item) {
+    function openContext(favId, item) {
         ctxMenu.favId = favId || ""
-        ctxMenu.pinnedIndex = pinnedIndex
         root.queryTaskManager(ctxMenu.favId)
         if (item)
             ctxMenu.popup(item, item.width / 2, item.height / 2)
@@ -227,11 +200,20 @@ Item {
     readonly property real flickVelocity: Kirigami.Units.gridUnit * 250
     readonly property real flickDecel: Kirigami.Units.gridUnit * 90
 
+    function wheelScroll(flickable, event) {
+        if (event.angleDelta.y === 0)
+            return
+        const sign = event.angleDelta.y > 0 ? 1 : -1
+        const step = Kirigami.Units.gridUnit * 4
+        flickable.flick(0, sign * Math.sqrt(2 * flickDecel * step))
+        event.accepted = true
+    }
+
     // ---------- Widget options (right-click the menu background in centred mode) ----------
     PlasmaComponents.Menu {
         id: optionsMenu
         PlasmaComponents.MenuItem {
-            text: i18n("Configure Eleven Menu…")
+            text: i18n("Configure Start Menu…")
             icon.name: "configure"
             onTriggered: {
                 root.closeMenu()
@@ -244,11 +226,6 @@ Item {
             text: i18n("Edit Applications…")
             icon.name: "kmenuedit"
             onTriggered: root.run("kmenuedit")
-        }
-        PlasmaComponents.MenuItem {
-            text: root.updaterItem.updateAvailable ? i18n("Update to %1", root.updaterItem.latestVersion) : i18n("Check for Updates")
-            icon.name: root.updaterItem.updateAvailable ? "download" : "view-refresh"
-            onTriggered: root.updaterItem.updateAvailable ? root.updaterItem.install() : root.updaterItem.check()
         }
     }
 
@@ -296,7 +273,6 @@ Item {
     ColumnLayout {
         anchors.fill: parent
         spacing: 0
-        visible: !full.harbourLayout
 
         // ===== Main content =====
         GridLayout {
@@ -318,10 +294,10 @@ Item {
                 // When at the bottom, push it after the views
                 Layout.row: cfg.searchAtBottom ? 1 : 0
                 Layout.column: 0
-                // 0 = pill (Windows 11), 1 = rounded box with a thin border (Harbour)
+                // 0 = pill (Windows 11), 1 = rounded box with a thin border
                 readonly property bool boxStyle: cfg.searchStyle === 1
                 radius: boxStyle ? Math.min(cfg.tileRadius + 2, height / 2) : height / 2
-                color: Qt.rgba(full.fgColor.r, full.fgColor.g, full.fgColor.b, searchField.activeFocus ? 0.10 : 0.06)
+                color: full.controlBg
                 border.width: boxStyle ? 1 : 0
                 border.color: searchField.activeFocus
                               ? Qt.rgba(full.accent.r, full.accent.g, full.accent.b, 0.7)
@@ -361,6 +337,13 @@ Item {
                             color: full.subtleColor
                             elide: Text.ElideRight
                             font: searchField.font
+                        }
+
+                        MouseArea {
+                            anchors.fill: parent
+                            acceptedButtons: Qt.NoButton
+                            hoverEnabled: true
+                            cursorShape: Qt.IBeamCursor
                         }
 
                         onTextChanged: {
@@ -411,6 +394,7 @@ Item {
                     RowLayout {
                         visible: cfg.showPinned
                         Layout.fillWidth: true
+                        Layout.minimumHeight: implicitHeight
                         Layout.leftMargin: Kirigami.Units.largeSpacing * 2
                         PlasmaComponents.Label {
                             text: i18n("Pinned")
@@ -423,6 +407,8 @@ Item {
                             text: i18n("All apps")
                             iconName: "go-next"
                             textColor: full.fgColor
+                            bgColor: full.controlBg
+                            accentColor: full.accent
                             fontScale: full.fontScale
                             onClicked: full.view = "all"
                         }
@@ -432,19 +418,23 @@ Item {
                         id: pinnedGrid
                         visible: cfg.showPinned
                         Layout.fillWidth: true
-                        Layout.fillHeight: !cfg.showRecommended
-                        Layout.preferredHeight: cfg.showRecommended ? cellHeight * cfg.pinnedRows : -1
+                        Layout.fillHeight: true
+                        Layout.preferredHeight: cellHeight * cfg.pinnedRows
                         clip: true
                         flickableDirection: Flickable.VerticalFlick
-                        boundsBehavior: Flickable.DragOverBounds
-                        pressDelay: 60
                         maximumFlickVelocity: full.flickVelocity
                         flickDeceleration: full.flickDecel
+                        boundsBehavior: Flickable.StopAtBounds
                         cellWidth: Math.floor(width / Math.max(1, cfg.pinnedColumns))
-                        cellHeight: cfg.pinnedIconSize + (cfg.showPinnedLabels ? Kirigami.Units.gridUnit * 2.6 * full.fontScale : Kirigami.Units.gridUnit)
+                        cellHeight: cfg.pinnedIconSize + (cfg.showPinnedLabels ? Kirigami.Units.gridUnit * 3 * full.fontScale : Kirigami.Units.gridUnit)
                         model: root.rootModel.favoritesModel
                         snapMode: GridView.SnapToRow
                         QQC2.ScrollBar.vertical: PlasmaComponents.ScrollBar {}
+
+                        WheelHandler {
+                            blocking: true
+                            onWheel: (event) => full.wheelScroll(pinnedGrid, event)
+                        }
 
                         delegate: AppTile {
                             width: pinnedGrid.cellWidth
@@ -454,84 +444,26 @@ Item {
                             showLabel: cfg.showPinnedLabels
                             iconSize: cfg.pinnedIconSize
                             textColor: full.fgColor
-                            hoverColor: full.hoverColor
+                            hoverColor: full.contentHover
                             radius: cfg.tileRadius
                             fontScale: full.fontScale
                             draggable: true
                             onClicked: root.launch(pinnedGrid.model, index)
-                            onContextRequested: (item) => full.openContext(model.favoriteId, index, item)
+                            onContextRequested: (item) => full.openContext(model.favoriteId, item)
                             onDragMoved: (x, y) => {
                                 const p = mapToItem(pinnedGrid.contentItem, x, y)
                                 const to = pinnedGrid.indexAt(p.x, p.y)
                                 if (to >= 0 && to !== index)
                                     pinnedGrid.model.moveRow(index, to)
+                                const g = mapToItem(full, x, y)
+                                dragGhost.iconSource = model.decoration
+                                dragGhost.x = g.x - dragGhost.width / 2
+                                dragGhost.y = g.y - dragGhost.height / 2
+                                dragGhost.visible = true
                             }
-                        }
-
-                        PlasmaComponents.Label {
-                            anchors.centerIn: parent
-                            visible: pinnedGrid.count === 0
-                            text: i18n("Right-click any app in All apps to pin it here")
-                            color: full.subtleColor
+                            onDragEnded: dragGhost.visible = false
                         }
                     }
-
-                    RowLayout {
-                        visible: cfg.showRecommended
-                        Layout.fillWidth: true
-                        Layout.topMargin: Kirigami.Units.largeSpacing
-                        Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                        PlasmaComponents.Label {
-                            text: i18n("Recommended")
-                            font.bold: true
-                            color: full.fgColor
-                            font.pointSize: Kirigami.Theme.defaultFont.pointSize * full.fontScale
-                        }
-                        Item { Layout.fillWidth: true }
-                        Item { implicitHeight: Math.round(Kirigami.Units.gridUnit * 1.6) }
-                    }
-
-                    GridView {
-                        id: recentGrid
-                        visible: cfg.showRecommended
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        Layout.maximumHeight: cellHeight * Math.ceil(cfg.recommendedCount / 2)
-                        interactive: false
-                        clip: true
-                        cellWidth: Math.floor(width / 2)
-                        cellHeight: Math.max(cfg.listIconSize, Kirigami.Units.gridUnit * 2) + Kirigami.Units.largeSpacing * 2
-                        model: root.recentModel
-
-                        delegate: AppRow {
-                            width: recentGrid.cellWidth
-                            height: recentGrid.cellHeight
-                            visible: index < cfg.recommendedCount
-                            iconSource: model.decoration
-                            title: model.display
-                            subtitle: model.description || ""
-                            iconSize: cfg.listIconSize
-                            textColor: full.fgColor
-                            hoverColor: full.hoverColor
-                            radius: cfg.tileRadius
-                            fontScale: full.fontScale
-                            onClicked: root.launch(recentGrid.model, index)
-                            onContextRequested: (item) => full.openContext(model.favoriteId, -1, item)
-                        }
-
-                        PlasmaComponents.Label {
-                            anchors.centerIn: parent
-                            width: parent.width * 0.8
-                            horizontalAlignment: Text.AlignHCenter
-                            wrapMode: Text.Wrap
-                            visible: recentGrid.count === 0
-                            text: cfg.recommendedMode === 1 ? i18n("Apps you use will show up here")
-                                                            : i18n("Your recent files will show up here")
-                            color: full.subtleColor
-                        }
-                    }
-
-                    Item { Layout.fillHeight: true; visible: cfg.showRecommended && !cfg.showPinned }
                 }
 
                 // ================= ALL APPS =================
@@ -553,11 +485,12 @@ Item {
                         Item { Layout.fillWidth: true }
                         PillButton {
                             visible: root.hasCategories
-                            text: full.categoriesView ? i18n("A–Z") : i18n("Categories")
+                            text: full.categoriesView ? i18n("As a list") : i18n("Categories")
                             iconName: full.categoriesView ? "view-sort-ascending-name" : "view-list-tree"
                             iconFirst: true
-                            tooltip: full.categoriesView ? i18n("Show apps alphabetically") : i18n("Group apps by category")
                             textColor: full.fgColor
+                            bgColor: full.controlBg
+                            accentColor: full.accent
                             fontScale: full.fontScale
                             onClicked: {
                                 letterPicker.visible = false
@@ -565,10 +498,12 @@ Item {
                             }
                         }
                         PillButton {
-                            text: i18n("Back")
-                            iconName: "go-previous"
-                            iconFirst: true
+                            visible: !full.homeEmpty
+                            text: i18n("Pinned")
+                            iconName: "go-next"
                             textColor: full.fgColor
+                            bgColor: full.controlBg
+                            accentColor: full.accent
                             fontScale: full.fontScale
                             onClicked: full.view = "home"
                         }
@@ -584,12 +519,16 @@ Item {
                             visible: !full.categoriesView
                             clip: true
                             flickableDirection: Flickable.VerticalFlick
-                            boundsBehavior: Flickable.DragOverBounds
-                            pressDelay: 60
                             maximumFlickVelocity: full.flickVelocity
                             flickDeceleration: full.flickDecel
+                            boundsBehavior: Flickable.StopAtBounds
                             model: root.allAppsModel
                             QQC2.ScrollBar.vertical: PlasmaComponents.ScrollBar {}
+
+                            WheelHandler {
+                                blocking: true
+                                onWheel: (event) => full.wheelScroll(allList, event)
+                            }
 
                             section.property: "display"
                             section.criteria: ViewSection.FirstCharacter
@@ -604,7 +543,7 @@ Item {
                                     width: Kirigami.Units.gridUnit * 1.6
                                     height: width
                                     radius: cfg.tileRadius
-                                    color: secMouse.containsMouse ? full.hoverColor : "transparent"
+                                    color: secMouse.containsMouse ? full.contentHover : "transparent"
                                     PlasmaComponents.Label {
                                         anchors.centerIn: parent
                                         text: section.toUpperCase()
@@ -628,11 +567,11 @@ Item {
                                 title: model.display
                                 iconSize: cfg.listIconSize
                                 textColor: full.fgColor
-                                hoverColor: full.hoverColor
+                                hoverColor: full.contentHover
                                 radius: cfg.tileRadius
                                 fontScale: full.fontScale
                                 onClicked: root.launch(allList.model, index)
-                                onContextRequested: (item) => full.openContext(model.favoriteId, -1, item)
+                                onContextRequested: (item) => full.openContext(model.favoriteId, item)
                             }
                         }
 
@@ -643,13 +582,17 @@ Item {
                             visible: full.categoriesView
                             clip: true
                             flickableDirection: Flickable.VerticalFlick
-                            boundsBehavior: Flickable.DragOverBounds
-                            pressDelay: 60
                             maximumFlickVelocity: full.flickVelocity
                             flickDeceleration: full.flickDecel
+                            boundsBehavior: Flickable.StopAtBounds
                             model: root.hasCategories ? root.rootModel : null
                             spacing: 2
                             QQC2.ScrollBar.vertical: PlasmaComponents.ScrollBar {}
+
+                            WheelHandler {
+                                blocking: true
+                                onWheel: (event) => full.wheelScroll(catList, event)
+                            }
 
                             delegate: Column {
                                 id: catDel
@@ -663,16 +606,14 @@ Item {
 
                                 AppRow {
                                     width: parent.width
-                                    height: Math.max(cfg.listIconSize, Kirigami.Units.gridUnit * 2) + Kirigami.Units.largeSpacing * 1.5
+                                    height: Math.max(cfg.listIconSize, Kirigami.Units.gridUnit) + Kirigami.Units.largeSpacing * 1.5
                                     iconSource: model.decoration
                                     title: catDel.catName
-                                    subtitle: catDel.catModel ? i18np("%1 app", "%1 apps", catDel.catModel.count) : ""
                                     iconSize: cfg.listIconSize
                                     textColor: full.fgColor
-                                    hoverColor: full.hoverColor
+                                    hoverColor: full.contentHover
                                     radius: cfg.tileRadius
                                     fontScale: full.fontScale
-                                    highlighted: catDel.open
                                     onClicked: full.toggleCat(catDel.catName)
 
                                     Kirigami.Icon {
@@ -697,11 +638,11 @@ Item {
                                         title: model.display
                                         iconSize: cfg.listIconSize
                                         textColor: full.fgColor
-                                        hoverColor: full.hoverColor
+                                        hoverColor: full.contentHover
                                         radius: cfg.tileRadius
                                         fontScale: full.fontScale
                                         onClicked: root.launch(catDel.catModel, index)
-                                        onContextRequested: (item) => full.openContext(model.favoriteId, -1, item)
+                                        onContextRequested: (item) => full.openContext(model.favoriteId, item)
                                     }
                                 }
                             }
@@ -712,7 +653,7 @@ Item {
                             id: letterPicker
                             anchors.fill: parent
                             visible: false
-                            color: Qt.rgba(full.bgColor.r, full.bgColor.g, full.bgColor.b, 0.97)
+                            color: full.bgColor
                             radius: cfg.tileRadius
                             property var letters: []
 
@@ -754,7 +695,7 @@ Item {
                                         width: Kirigami.Units.gridUnit * 2.4
                                         height: width
                                         radius: cfg.tileRadius
-                                        color: lm.containsMouse ? full.hoverColor : "transparent"
+                                        color: lm.containsMouse ? full.contentHover : "transparent"
                                         PlasmaComponents.Label {
                                             anchors.centerIn: parent
                                             text: modelData
@@ -782,12 +723,16 @@ Item {
                     visible: full.searching
                     spacing: Kirigami.Units.largeSpacing
 
-                    PlasmaComponents.Label {
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.minimumHeight: Math.round(Kirigami.Units.gridUnit * 1.6)
                         Layout.leftMargin: Kirigami.Units.largeSpacing * 2
-                        text: i18n("Best matches")
-                        font.bold: true
-                        color: full.fgColor
-                        font.pointSize: Kirigami.Theme.defaultFont.pointSize * full.fontScale
+                        PlasmaComponents.Label {
+                            text: i18n("Search results")
+                            font.bold: true
+                            color: full.fgColor
+                            font.pointSize: Kirigami.Theme.defaultFont.pointSize * full.fontScale
+                        }
                     }
 
                     ListView {
@@ -796,29 +741,33 @@ Item {
                         Layout.fillHeight: true
                         clip: true
                         flickableDirection: Flickable.VerticalFlick
-                        boundsBehavior: Flickable.DragOverBounds
-                        pressDelay: 60
                         maximumFlickVelocity: full.flickVelocity
                         flickDeceleration: full.flickDecel
+                        boundsBehavior: Flickable.StopAtBounds
                         model: full.searchModel
                         currentIndex: 0
                         highlightMoveDuration: 0
                         QQC2.ScrollBar.vertical: PlasmaComponents.ScrollBar {}
 
+                        WheelHandler {
+                            blocking: true
+                            onWheel: (event) => full.wheelScroll(resultsList, event)
+                        }
+
                         delegate: AppRow {
                             width: resultsList.width - Kirigami.Units.largeSpacing
-                            height: Math.max(cfg.listIconSize, Kirigami.Units.gridUnit * 2) + Kirigami.Units.largeSpacing * 1.5
+                            height: Math.max(cfg.listIconSize, Kirigami.Units.gridUnit) + Kirigami.Units.largeSpacing * 1.5
                             iconSource: model.decoration
                             title: model.display
                             subtitle: model.description || ""
                             iconSize: cfg.listIconSize
                             textColor: full.fgColor
-                            hoverColor: full.hoverColor
+                            hoverColor: full.contentHover
                             radius: cfg.tileRadius
                             fontScale: full.fontScale
                             highlighted: ListView.isCurrentItem
                             onClicked: root.launch(resultsList.model, index)
-                            onContextRequested: (item) => full.openContext(model.favoriteId, -1, item)
+                            onContextRequested: (item) => full.openContext(model.favoriteId, item)
                         }
 
                         PlasmaComponents.Label {
@@ -865,98 +814,42 @@ Item {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: full.pad * 1.5
-                anchors.rightMargin: full.pad * 1.5
+                anchors.leftMargin: full.pad
+                anchors.rightMargin: full.pad
                 spacing: Kirigami.Units.smallSpacing
-
-                Rectangle {
-                    visible: cfg.showUser
-                    Layout.preferredHeight: Math.round(Kirigami.Units.gridUnit * 2.4)
-                    Layout.preferredWidth: userRow.implicitWidth + Kirigami.Units.largeSpacing * 2
-                    Layout.maximumWidth: full.width * 0.6
-                    radius: cfg.tileRadius
-                    color: userMouse.containsMouse ? full.hoverColor : "transparent"
-
-                    RowLayout {
-                        id: userRow
-                        anchors.fill: parent
-                        anchors.leftMargin: Kirigami.Units.largeSpacing
-                        anchors.rightMargin: Kirigami.Units.largeSpacing
-                        spacing: Kirigami.Units.largeSpacing
-                        Kirigami.Avatar {
-                            Layout.preferredWidth: Kirigami.Units.iconSizes.medium
-                            Layout.preferredHeight: Kirigami.Units.iconSizes.medium
-                            source: kuser.faceIconUrl
-                            name: kuser.fullName || kuser.loginName
-                        }
-                        PlasmaComponents.Label {
-                            Layout.fillWidth: true
-                            text: kuser.fullName || kuser.loginName
-                            color: full.fgColor
-                            elide: Text.ElideRight
-                            font.pointSize: Kirigami.Theme.defaultFont.pointSize * full.fontScale
-                        }
-                    }
-                    MouseArea {
-                        id: userMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: root.run(cfg.userCommand)
-                    }
-                }
-
-                Item { Layout.fillWidth: true }
-
-                PillButton {
-                    visible: root.updaterItem.updateAvailable || root.updaterItem.installing
-                    text: root.updaterItem.installing ? i18n("Updating…") : i18n("Update to %1", root.updaterItem.latestVersion)
-                    iconName: "download"
-                    iconFirst: true
-                    tooltip: root.updaterItem.status
-                    textColor: full.fgColor
-                    fontScale: full.fontScale
-                    Layout.rightMargin: Kirigami.Units.smallSpacing
-                    onClicked: if (!root.updaterItem.installing) root.updaterItem.install()
-                }
 
                 FooterButton {
                     visible: cfg.showFilesButton
                     iconName: "system-file-manager"
                     tooltip: i18n("File manager")
                     textColor: full.fgColor
+                    bgColor: full.controlBg
+                    accentColor: full.accent
                     onClicked: root.run(cfg.filesCommand)
                 }
+
+                Item { Layout.fillWidth: true }
+
                 FooterButton {
                     visible: cfg.showSettingsButton
                     iconName: "configure"
                     tooltip: i18n("Settings")
                     textColor: full.fgColor
+                    bgColor: full.controlBg
+                    accentColor: full.accent
                     onClicked: root.run(cfg.settingsCommand)
                 }
                 FooterButton {
                     id: powerButton
                     visible: cfg.showLock || cfg.showSleep || cfg.showLogout || cfg.showRestart || cfg.showShutdown
                     iconName: "system-shutdown"
-                    tooltip: i18n("Power")
                     textColor: full.fgColor
+                    bgColor: full.controlBg
+                    accentColor: full.accent
                     onClicked: powerMenu.popup(powerButton, 0, -powerMenu.implicitHeight)
                 }
             }
         }
-    }
-
-    // ================= Harbour layout =================
-    HarbourView {
-        id: harbourView
-        anchors.fill: parent
-        visible: full.harbourLayout
-        fgColor: full.fgColor
-        subtleColor: full.subtleColor
-        hoverColor: full.hoverColor
-        accent: full.accent
-        selColor: full.selColor
-        fontScale: full.fontScale
     }
 
     // ---------- Edge resizing (centred mode; Plasma's popup does this itself otherwise) ----------
@@ -1010,27 +903,25 @@ Item {
         }
     }
 
-    // ---------- Resize grip ----------
-    ResizeGrip {
-        visible: cfg.showResizeGrip && full.framed
-        corner: cfg.gripCorner
-        color: full.fgColor
-        minWidth: full.minW
-        minHeight: full.minH
-        currentWidth: full.liveWidth
-        currentHeight: full.liveHeight
-        z: 100
-        anchors.top: corner < 2 ? parent.top : undefined
-        anchors.bottom: corner >= 2 ? parent.bottom : undefined
-        anchors.right: (corner === 0 || corner === 2) ? parent.right : undefined
-        anchors.left: (corner === 1 || corner === 3) ? parent.left : undefined
-        anchors.margins: 2
-        onResizing: (w, h) => { full.liveWidth = w; full.liveHeight = h }
-        onResized: (w, h) => {
-            cfg.menuWidth = w
-            cfg.menuHeight = h
-            full.liveWidth = Qt.binding(() => cfg.menuWidth)
-            full.liveHeight = Qt.binding(() => cfg.menuHeight)
+    Item {
+        id: dragGhost
+        z: 300
+        visible: false
+        property url iconSource
+        width: cfg.pinnedIconSize + Kirigami.Units.largeSpacing * 2
+        height: width
+        layer.enabled: true
+        layer.effect: MultiEffect {
+            shadowEnabled: true
+            shadowColor: "#b0000000"
+            shadowBlur: 0.5
+            shadowVerticalOffset: 4
+        }
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            source: dragGhost.iconSource
+            implicitWidth: cfg.pinnedIconSize
+            implicitHeight: cfg.pinnedIconSize
         }
     }
 

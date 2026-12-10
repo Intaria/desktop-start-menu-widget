@@ -1,14 +1,11 @@
 import QtQuick
 import QtQuick.Controls as QQC2
-import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 KCM.SimpleKCM {
     property alias cfg_menuWidth: menuWidth.value
     property alias cfg_menuHeight: menuHeight.value
-    property alias cfg_showResizeGrip: showGrip.checked
-    property alias cfg_gripCorner: gripCorner.currentIndex
     property alias cfg_showSearch: showSearch.checked
     property alias cfg_searchAtBottom: searchBottom.checked
     property alias cfg_searchPlaceholder: placeholder.text
@@ -17,14 +14,10 @@ KCM.SimpleKCM {
     property alias cfg_pinnedRows: pinnedRows.value
     property alias cfg_pinnedIconSize: pinnedIconSize.value
     property alias cfg_showPinnedLabels: showLabels.checked
-    property alias cfg_showRecommended: showRec.checked
-    property alias cfg_recommendedMode: recMode.currentIndex
-    property alias cfg_recommendedCount: recCount.value
     property alias cfg_listIconSize: listIconSize.value
     property alias cfg_allAppsView: allAppsView.currentIndex
     property alias cfg_categoriesExpanded: catsExpanded.checked
     property alias cfg_showFooter: showFooter.checked
-    property alias cfg_showUser: showUser.checked
     property alias cfg_showSettingsButton: showSettings.checked
     property alias cfg_showFilesButton: showFiles.checked
     property alias cfg_showLock: showLock.checked
@@ -45,17 +38,6 @@ KCM.SimpleKCM {
             id: menuHeight
             Kirigami.FormData.label: i18n("Height (px):")
             from: 320; to: 3000; stepSize: 10
-        }
-        QQC2.CheckBox {
-            id: showGrip
-            Kirigami.FormData.label: i18n("Resize grip:")
-            text: i18n("Show drag-to-resize handle")
-        }
-        QQC2.ComboBox {
-            id: gripCorner
-            Kirigami.FormData.label: i18n("Grip corner:")
-            enabled: showGrip.checked
-            model: [i18n("Top right"), i18n("Top left"), i18n("Bottom right"), i18n("Bottom left")]
         }
 
         // ---- Search ----
@@ -88,27 +70,6 @@ KCM.SimpleKCM {
         }
         QQC2.CheckBox { id: showLabels; text: i18n("Show app names under icons") }
 
-        // ---- Recommended ----
-        Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18n("Recommended") }
-        QQC2.CheckBox { id: showRec; text: i18n("Show recommended section") }
-        QQC2.ComboBox {
-            id: recMode
-            Kirigami.FormData.label: i18n("Show:")
-            enabled: showRec.checked
-            model: [i18n("Recent files"), i18n("Recent apps"), i18n("Files and apps")]
-        }
-        QQC2.SpinBox {
-            id: recCount
-            Kirigami.FormData.label: i18n("Items:")
-            enabled: showRec.checked
-            from: 2; to: 20; stepSize: 2
-        }
-        QQC2.SpinBox {
-            id: listIconSize
-            Kirigami.FormData.label: i18n("List icon size:")
-            from: 16; to: 64; stepSize: 2
-        }
-
         // ---- All apps ----
         Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18n("All apps") }
         QQC2.ComboBox {
@@ -121,11 +82,15 @@ KCM.SimpleKCM {
             text: i18n("Expand all categories when opening")
             enabled: allAppsView.currentIndex === 1
         }
+        QQC2.SpinBox {
+            id: listIconSize
+            Kirigami.FormData.label: i18n("List icon size:")
+            from: 16; to: 64; stepSize: 2
+        }
 
         // ---- Footer ----
         Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18n("Footer") }
         QQC2.CheckBox { id: showFooter; text: i18n("Show footer bar") }
-        QQC2.CheckBox { id: showUser; text: i18n("User name and picture"); enabled: showFooter.checked }
         QQC2.CheckBox { id: showFiles; text: i18n("File manager button"); enabled: showFooter.checked }
         QQC2.CheckBox { id: showSettings; text: i18n("Settings button"); enabled: showFooter.checked }
         QQC2.Label { text: i18n("Power menu entries:"); enabled: showFooter.checked }

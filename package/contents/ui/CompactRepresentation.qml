@@ -35,7 +35,7 @@ MouseArea {
             Layout.fillHeight: true
             Layout.preferredWidth: height
 
-            // Default: the Eleven Menu ring, in the panel's text colour
+            // Default: the Start Menu ring, in the panel's text colour
             RingIcon {
                 anchors.fill: parent
                 visible: root.usingDefaultIcon

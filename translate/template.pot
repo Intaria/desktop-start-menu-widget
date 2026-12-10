@@ -1,0 +1,469 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Start Menu package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Start Menu\n"
+"Report-Msgid-Bugs-To: https://github.com/Intaria/desktop-start-menu-widget/issues\n"
+"POT-Creation-Date: 2026-12-09 21:02+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: package/contents/ui/ConfigGeneral.qml:80
+#, javascript-format
+msgid "%1% of panel"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:86
+msgid "(none — icon only)"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:39
+msgid "Accent:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:74
+#: package/contents/ui/FullRepresentation.qml:398
+#: package/contents/ui/FullRepresentation.qml:466
+msgid "All apps"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:78
+msgid "Alphabetically (A–Z)"
+msgstr ""
+
+#: package/contents/config/config.qml:16
+msgid "Appearance"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:474
+msgid "As a list"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:117
+#: package/contents/ui/ConfigCommands.qml:125
+#: package/contents/ui/ConfigCommands.qml:134
+msgid "Ask first (KDE confirmation)"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:47
+msgid "Background"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:29
+msgid "Background:"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:106
+msgid "Behaviour:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:78
+msgid "By category"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:474
+msgid "Categories"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:92
+msgid "Centre the menu on screen"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:71
+msgid "Choose what each footer button does. Pick \"Custom command…\" at the bottom of a list to type your own."
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:50
+msgid "Choose…"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:21
+msgid "Colours"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:58
+msgid "Columns:"
+msgstr ""
+
+#: package/contents/config/config.qml:21
+msgid "Commands"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:207
+msgid "Configure Start Menu…"
+msgstr ""
+
+#: package/contents/ui/CommandChooser.qml:18
+msgid "Custom command…"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:55
+msgid "Default"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:47
+msgid "Default (ring)"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:80
+msgid "Default file manager"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:51
+msgid "Draw my own background layer"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:50
+msgid "Draw my own background layer (always on with your own colours)"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:183
+#: package/contents/ui/FullRepresentation.qml:217
+#: package/contents/ui/main.qml:309
+msgid "Edit Applications…"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:82
+msgid "Expand all categories when opening"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:795
+msgid "File manager"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:94
+msgid "File manager button"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:76
+msgid "File manager:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:92
+msgid "Footer"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:55
+msgid "Footer shade:"
+msgstr ""
+
+#: package/contents/config/config.qml:6
+msgid "General"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:39
+msgid "Height (px):"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:108
+msgid "Hibernate (suspend to disk)"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:111
+msgid "Hide widget:"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:109
+msgid "Hybrid sleep"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:68
+msgid "Icon size:"
+msgstr ""
+
+#: package/contents/config/config.qml:11
+msgid "Layout"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:66
+msgid "Leave empty for the Start Menu ring, or try \"cachyos\", \"start-here-kde\" or an image path"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:87
+msgid "List icon size:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:97
+#: package/contents/ui/FullRepresentation.qml:228
+msgid "Lock"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:99
+msgid "Lock screen"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:100
+msgid "Lock screen (KDE screen saver)"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:97
+msgid "Lock:"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:63
+msgid "Menu corner radius:"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:747
+msgid "No results"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:107
+msgid "Open straight to \"All apps\""
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:100
+msgid "Opens in the middle of the panel's edge, like Windows 11, wherever the button sits on the panel."
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:101
+msgid "Opens next to the panel button (Plasma's normal popup)."
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:20
+msgid "Panel icon:"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:85
+msgid "Panel label:"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:88
+msgid "Pill (Windows 11)"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:168
+msgid "Pin to Start"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:177
+msgid "Pin to Task Manager"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:54
+#: package/contents/ui/FullRepresentation.qml:391
+#: package/contents/ui/FullRepresentation.qml:488
+msgid "Pinned"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:49
+msgid "Placeholder:"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:91
+msgid "Position:"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:93
+msgid "Power"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:96
+msgid "Power menu entries:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:46
+msgid "Put search box at the bottom"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:100
+#: package/contents/ui/FullRepresentation.qml:243
+msgid "Restart"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:127
+msgid "Restart into UEFI / BIOS setup"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:126
+msgid "Restart straight away"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:123
+msgid "Restart:"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:120
+msgid "Right-click any app to pin it to Start or the task manager. Press and hold a pinned app, then drag, to reorder."
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:73
+msgid "Ring colour:"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:77
+msgid "Ring size:"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:88
+msgid "Rounded box with border"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:83
+msgid "Rounds buttons, the search results and app highlights."
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:71
+msgid "Rounds the menu's own background. Plasma's popup frame and shadow keep your theme's corners, so very small or very large values may show a little of it at the corners."
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:44
+msgid "Search"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:87
+msgid "Search box:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:50
+#: package/contents/ui/FullRepresentation.qml:327
+msgid "Search for apps, settings and documents"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:707
+msgid "Search results"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:807
+msgid "Settings"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:95
+msgid "Settings button"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:85
+msgid "Settings:"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:60
+msgid "Shape and text"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:71
+msgid "Show app names under icons"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:77
+msgid "Show apps:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:93
+msgid "Show footer bar"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:55
+msgid "Show pinned apps"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:45
+msgid "Show search box"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:101
+#: package/contents/ui/FullRepresentation.qml:248
+msgid "Shut down"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:135
+msgid "Shut down straight away"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:132
+msgid "Shut down:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:99
+#: package/contents/ui/FullRepresentation.qml:238
+msgid "Sign out"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:118
+msgid "Sign out straight away"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:115
+msgid "Sign out:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:31
+msgid "Size"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:98
+#: package/contents/ui/FullRepresentation.qml:233
+msgid "Sleep"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:107
+msgid "Sleep (suspend to RAM)"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:110
+msgid "Sleep, then hibernate later"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:105
+msgid "Sleep:"
+msgstr ""
+
+#: package/contents/ui/main.qml:91
+msgid "Start"
+msgstr ""
+
+#: package/contents/ui/CenteredWindow.qml:21
+msgid "Start Menu"
+msgstr ""
+
+#: package/contents/ui/ConfigCommands.qml:89
+msgid "System Settings"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:92
+msgid "Text size (%):"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:34
+msgid "Text:"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:75
+msgid "Tile corner radius:"
+msgstr ""
+
+#: package/contents/ui/CommandChooser.qml:85
+msgid "Type a command, e.g. kitty -e btop"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:168
+msgid "Unpin from Start"
+msgstr ""
+
+#: package/contents/ui/FullRepresentation.qml:177
+msgid "Unpin from Task Manager"
+msgstr ""
+
+#: package/contents/ui/ConfigAppearance.qml:24
+msgid "Use my own colours (otherwise follow the Plasma theme)"
+msgstr ""
+
+#: package/contents/ui/ConfigGeneral.qml:112
+msgid "Visible in Panel Edit Mode"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:63
+msgid "Visible rows:"
+msgstr ""
+
+#: package/contents/ui/ConfigLayout.qml:34
+msgid "Width (px):"
+msgstr ""

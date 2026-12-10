@@ -1,9 +1,6 @@
 import QtQuick
-import QtQuick.Window
-import QtQuick.Layouts
 import org.kde.plasma.plasmoid
 import org.kde.plasma.core as PlasmaCore
-import org.kde.kirigami as Kirigami
 import org.kde.plasma.private.kicker 0.1 as Kicker
 import org.kde.plasma.plasma5support as P5Support
 
@@ -11,6 +8,14 @@ PlasmoidItem {
     id: root
 
     readonly property var cfg: Plasmoid.configuration
+    readonly property bool hideWidget: cfg.hideWidget
+    readonly property bool editMode: Plasmoid.containment.corona?.editMode ?? false
+
+    function updatePlasmoidStatus() {
+        Plasmoid.status = (root.editMode || !root.hideWidget) ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.HiddenStatus
+    }
+    onHideWidgetChanged: updatePlasmoidStatus()
+    onEditModeChanged: updatePlasmoidStatus()
 
     // ---- Where the menu opens ----
     // Normal: Plasma's own popup next to the panel button.
@@ -18,7 +23,10 @@ PlasmoidItem {
     // centred along the panel's screen edge (the same trick KDE's Application Dashboard uses).
     readonly property bool centered: cfg.centerMenu && centeredLoader.status !== Loader.Error
     property bool ready: false
-    Component.onCompleted: ready = true
+    Component.onCompleted: {
+        ready = true
+        updatePlasmoidStatus()
+    }
 
     // The representations never change between modes (swapping them at runtime left Plasma
     // showing a stale button in the popup). In centred mode, opening Plasma's popup is
@@ -40,10 +48,6 @@ PlasmoidItem {
         }
         if (root.expanded && !centered)
             menuOpened()
-        if (!root.expanded && pendingAutoInstall && !centered) {
-            pendingAutoInstall = false
-            updater.install()
-        }
     }
 
     function closeMenu() {
@@ -81,7 +85,7 @@ PlasmoidItem {
     }
 
     // Bundled ring icon unless the user picked their own
-    readonly property url defaultIcon: Qt.resolvedUrl("../icons/elevenmenu.png")
+    readonly property url defaultIcon: Qt.resolvedUrl("../icons/startmenu.png")
     readonly property bool usingDefaultIcon: cfg.icon.length === 0
     Plasmoid.icon: usingDefaultIcon ? defaultIcon : cfg.icon
     toolTipMainText: i18n("Start")
@@ -112,12 +116,6 @@ PlasmoidItem {
         appletInterface: root
         favoritesModel: root.rootModel.favoritesModel
         mergeResults: true
-    }
-
-    property Kicker.RecentUsageModel recentModel: Kicker.RecentUsageModel {
-        shownItems: root.cfg.recommendedMode === 1 ? Kicker.RecentUsageModel.OnlyApps
-                  : root.cfg.recommendedMode === 2 ? Kicker.RecentUsageModel.AppsAndDocs
-                  : Kicker.RecentUsageModel.OnlyDocs
     }
 
     // The flat "All applications" list is one row of the root model.
@@ -284,7 +282,7 @@ PlasmoidItem {
             if (m)
                 root.taskManagerState = m[1]
             else
-                console.warn("Eleven Menu: task manager pinning failed:", String(data["stderr"] || out))
+                console.warn("Start Menu: task manager pinning failed:", String(data["stderr"] || out))
         }
     }
 
@@ -306,49 +304,7 @@ PlasmoidItem {
         }
     }
 
-    // ---- Updates ----
-    property alias updaterItem: updater
-    property bool pendingAutoInstall: false
-
-    Updater {
-        id: updater
-        metaUrl: root.cfg.updateMetaUrl
-        packageUrl: root.cfg.updatePackageUrl
-        onChecked: (ok) => {
-            if (!ok)
-                return
-            root.cfg.lastUpdateCheck = String(Date.now())
-            if (updateAvailable && root.cfg.autoInstallUpdates)
-                root.installWhenIdle()
-        }
-    }
-
-    // Don't restart Plasma while the menu is open
-    function installWhenIdle() {
-        if (root.menuShown)
-            pendingAutoInstall = true
-        else
-            updater.install()
-    }
-    Timer {
-        id: updateTimer
-        interval: 30000                 // first look 30 s after login, then hourly
-        repeat: true
-        running: root.cfg.autoCheckUpdates
-        onTriggered: {
-            interval = 3600000
-            const last = Number(root.cfg.lastUpdateCheck) || 0
-            if (Date.now() - last >= root.cfg.updateCheckHours * 3600000)
-                updater.check()
-        }
-    }
-
     Plasmoid.contextualActions: [
-        PlasmaCore.Action {
-            text: updater.updateAvailable ? i18n("Update to %1", updater.latestVersion) : i18n("Check for Updates")
-            icon.name: updater.updateAvailable ? "download" : "view-refresh"
-            onTriggered: updater.updateAvailable ? updater.install() : updater.check()
-        },
         PlasmaCore.Action {
             text: i18n("Edit Applications…")
             icon.name: "kmenuedit"
