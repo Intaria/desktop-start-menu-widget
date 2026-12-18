@@ -831,6 +831,16 @@ Item {
                 Item { Layout.fillWidth: true }
 
                 FooterButton {
+                    visible: cfg.showTerminalButton
+                    iconName: "utilities-terminal"
+                    tooltip: i18n("Terminal")
+                    textColor: full.fgColor
+                    bgColor: full.controlBg
+                    accentColor: full.accent
+                    onClicked: root.run(cfg.terminalCommand)
+                }
+
+                FooterButton {
                     visible: cfg.showSettingsButton
                     iconName: "configure"
                     tooltip: i18n("Settings")

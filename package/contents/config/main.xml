@@ -32,6 +32,7 @@
     <entry name="showFooter" type="Bool"><default>true</default></entry>
     <entry name="showSettingsButton" type="Bool"><default>true</default></entry>
     <entry name="showFilesButton" type="Bool"><default>true</default></entry>
+    <entry name="showTerminalButton" type="Bool"><default>true</default></entry>
     <entry name="showLock" type="Bool"><default>true</default></entry>
     <entry name="showSleep" type="Bool"><default>true</default></entry>
     <entry name="showLogout" type="Bool"><default>true</default></entry>
@@ -55,6 +56,7 @@
   <group name="Commands">
     <entry name="settingsCommand" type="String"><default>systemsettings</default></entry>
     <entry name="filesCommand" type="String"><default>xdg-open "$HOME"</default></entry>
+    <entry name="terminalCommand" type="String"><default>konsole</default></entry>
     <entry name="lockCommand" type="String"><default>loginctl lock-session</default></entry>
     <entry name="sleepCommand" type="String"><default>systemctl suspend</default></entry>
     <entry name="logoutCommand" type="String"><default>dbus-send --session --type=method_call --dest=org.kde.LogoutPrompt /LogoutPrompt org.kde.LogoutPrompt.promptLogout</default></entry>
